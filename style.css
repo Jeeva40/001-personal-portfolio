@@ -348,6 +348,31 @@ button[type="submit"] {
     resize: vertical;
 }
 
+/* Field + form states toggled by script.js form validation */
+#contact input.invalid,
+#contact textarea.invalid {
+    border-color: #dc2626;
+    box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.12);
+}
+
+.form-error {
+    display: block;
+    min-height: 1.1em;
+    margin-top: -8px;
+    font-size: 0.85rem;
+    color: #dc2626;
+}
+
+.form-status {
+    text-align: center;
+    font-weight: 600;
+    color: #dc2626;
+}
+
+.form-status.success {
+    color: #16a34a;
+}
+
 #contact button[type="submit"] {
     background-color: var(--color-accent);
     color: #ffffff;
@@ -373,6 +398,83 @@ footer {
     text-align: center;
     padding: 28px 8%;
     font-size: 0.9rem;
+}
+
+/* =========================================================
+   JavaScript-Driven States (script.js)
+   ========================================================= */
+
+/* Active nav link, kept in sync with underline hover style */
+.nav-links li a.active {
+    color: var(--color-accent);
+}
+
+.nav-links li a.active::after {
+    width: 100%;
+}
+
+/* Navbar appearance change once the page has scrolled */
+header.scrolled {
+    background-color: rgba(255, 255, 255, 0.98);
+    box-shadow: var(--shadow-sm);
+}
+
+/* Back-to-top button, created dynamically by script.js */
+#back-to-top {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    width: 48px;
+    height: 48px;
+    border: none;
+    border-radius: 50%;
+    background-color: var(--color-accent);
+    color: #ffffff;
+    font-size: 1.2rem;
+    cursor: pointer;
+    box-shadow: var(--shadow-md);
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(12px);
+    transition: var(--transition);
+    z-index: 999;
+}
+
+#back-to-top.show {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0);
+}
+
+#back-to-top:hover {
+    background-color: var(--color-accent-dark);
+    transform: translateY(-3px);
+}
+
+/* Blinking cursor shown while the hero subtitle is typing */
+.typing-cursor::after {
+    content: "|";
+    margin-left: 2px;
+    color: var(--color-accent);
+    animation: blink 0.8s step-end infinite;
+}
+
+@keyframes blink {
+    50% {
+        opacity: 0;
+    }
+}
+
+/* Fade-in reveal as sections enter the viewport */
+.fade-in {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
 }
 
 /* =========================================================
